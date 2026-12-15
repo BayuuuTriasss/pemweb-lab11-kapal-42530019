@@ -70,7 +70,7 @@ const placeShipsRandomly = (matrix, boardEl, revealShips) => {
                             `[data-row="${r}"][data-col="${c}"]`
                         );
                         const shipImg = document.createElement('img');
-                        shipImg.src = 'assets/images/kapa_laud.jpeg';
+                        shipImg.src = 'assets/images/kapal_laud.jpeg';
                         shipImg.alt = name;
                         targetCell.appendChild(shipImg);
                     }
