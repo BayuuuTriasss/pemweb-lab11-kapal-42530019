@@ -121,14 +121,27 @@ const renderAttackEffect = (cellEl, isHit) => {
 const executeBotTurn = () => {
     if (state.isGameOver) return;
 
-    const availableTargets = [];
-    for (let r = 0; r < GRID_SIZE; r++) {
-        for (let c = 0; c < GRID_SIZE; c++) {
-            if (!state.playerShots[r][c]) availableTargets.push({ r, c });
+    let pick = null;
+
+    while (state.botTargetQueue.length > 0) {
+        const candidate = state.botTargetQueue.shift(); // Ambil target paling depan
+        // Pastikan koordinat belum pernah ditembak sebelumnya
+        if (!state.playerShots[candidate.r][candidate.c]) {
+            pick = candidate;
+            break;
         }
     }
 
-    const pick = availableTargets[Math.floor(Math.random() * availableTargets.length)];
+    if (!pick) {
+        const availableTargets = [];
+        for (let r = 0; r < GRID_SIZE; r++) {
+            for (let c = 0; c < GRID_SIZE; c++) {
+                if (!state.playerShots[r][c]) availableTargets.push({ r, c });
+            }
+        }
+        pick = availableTargets[Math.floor(Math.random() * availableTargets.length)];
+    }
+
     state.playerShots[pick.r][pick.c] = true;
 
     const targetCell = boardPlayerEl.querySelector(
@@ -140,6 +153,25 @@ const executeBotTurn = () => {
         state.playerHp--;
         renderAttackEffect(targetCell, true);
         addBattleLog(`BOT MENEMBAK (${pick.r + 1}, ${pick.c + 1}) -> HIT! ${shipData.shipName} terkena!`);
+
+        const neighbors = [
+            { r: pick.r - 1, c: pick.c }, // Atas
+            { r: pick.r + 1, c: pick.c }, // Bawah
+            { r: pick.r, c: pick.c - 1 }, // Kiri
+            { r: pick.r, c: pick.c + 1 }  // Kanan
+        ];
+
+        neighbors.forEach(({ r, c }) => {
+            // Validasi agar tidak keluar batas grid (0..7) dan belum pernah ditembak
+            if (
+                r >= 0 && r < GRID_SIZE &&
+                c >= 0 && c < GRID_SIZE &&
+                !state.playerShots[r][c]
+            ) {
+                state.botTargetQueue.push({ r, c });
+            }
+        });
+
     } else {
         renderAttackEffect(targetCell, false);
         addBattleLog(`BOT MENEMBAK (${pick.r + 1}, ${pick.c + 1}) -> Meleset ke laut.`);
@@ -199,6 +231,7 @@ const initGame = () => {
         botMatrix: createEmptyMatrix(),
         playerShots: createEmptyMatrix(),
         botShots: createEmptyMatrix(),
+        botTargetQueue: [],
         playerHp: 11,
         botHp: 11,
         isPlayerTurn: true,
