@@ -6,19 +6,19 @@ Aplikasi permainan strategi pertempuran laut berbasis web (*Battleship-style*) y
 
 ## Identitas
 
-Nama: Komang Bayu Trias Gautama
-NIM: 42530019
-Prodi: Teknologi Informasi
+- **Nama:** Komang Bayu Trias Gautama
+- **NIM:** 42530019
+- **Prodi:** Teknologi Informasi
 
 ## Struktur Direktori Proyek
 
-pemweb-lab11-kapal-42530019
-├── index.html                 # Struktur utama antarmuka permainan dan modal
-├── README.md                  # Dokumentasi proyek
+pemweb-lab11-kapal-42530019/
+├── index.html             # Struktur utama antarmuka permainan dan modal
+├── README.md              # Dokumentasi proyek
 ├── css/
-│   └── style.css              # Tata letak arena, grid 8x8, efek hit/miss, dan modal
+│   └── style.css          # Tata letak arena, grid 8x8, efek hit/miss, dan modal
 ├── js/
-│   └── game.js                # Logika permainan, manipulasi DOM ES6+, dan Bot AI
+│   └── game.js            # Logika permainan, manipulasi DOM ES6+, dan Bot AI
 └── assets/
     └── images/
         ├── kapal_laud.jpeg    # Ikon kapal armada pemain
